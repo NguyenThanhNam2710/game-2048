@@ -88,16 +88,7 @@ fun GameScreen(
                 .padding(16.dp),
         ) {
             // Header: title on the left, premium crown on the right.
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-                AppTitle(modifier = Modifier.weight(1f))
-                IconButton(onClick = onOpenPremiumScreen) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_crown),
-                        contentDescription = stringResource(R.string.premium_title),
-                        tint = Color.Unspecified, // keep the gold of the crown vector
-                    )
-                }
-            }
+            AppTitle(modifier = Modifier.weight(1f))
             Spacer(Modifier.height(8.dp))
 
             // One banner for score, best score, time and moves.
@@ -144,7 +135,7 @@ fun GameScreen(
             BottomDock(
                 canUndo = ui.canUndo,
                 onHistory = onOpenHistory,
-                onLeaderboard = onOpenLeaderboard,
+                onOpenPremiumScreen = onOpenPremiumScreen,
                 onUndo = onUndo,
                 onNewGame = onNewGame,
                 onSettings = onOpenSettings,
@@ -229,7 +220,7 @@ private fun ScoreBanner(score: Int, best: Int, elapsedSeconds: Long, moves: Int)
 private fun BottomDock(
     canUndo: Boolean,
     onHistory: () -> Unit,
-    onLeaderboard: () -> Unit,
+    onOpenPremiumScreen: () -> Unit,
     onUndo: () -> Unit,
     onNewGame: () -> Unit,
     onSettings: () -> Unit,
@@ -245,8 +236,14 @@ private fun BottomDock(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
+        IconButton(onClick = onOpenPremiumScreen) {
+            Icon(
+                painter = painterResource(R.drawable.ic_crown),
+                contentDescription = stringResource(R.string.premium_title),
+                tint = Color.Unspecified, // keep the gold of the crown vector
+            )
+        }
         DockButton(Icons.Default.History, stringResource(R.string.history_title), onHistory)
-        DockButton(Icons.Default.EmojiEvents, stringResource(R.string.cd_leaderboard), onLeaderboard)
         FilledIconButton(
             onClick = onUndo,
             enabled = canUndo,
