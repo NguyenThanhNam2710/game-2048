@@ -1,5 +1,6 @@
 package com.gghez.game2048.ui.components
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.padding
@@ -14,17 +15,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.gghez.game2048.ui.theme.TileColors
 
-/** Pure visual of a single tile: coloured rounded background + the number + a tiny emoji. */
+/** Pure visual of a single tile: coloured rounded background + the number + a folklore mascot emoji. */
+@SuppressLint("UnusedBoxWithConstraintsScope")
 @Composable
 fun TileView(value: Int, dark: Boolean, modifier: Modifier = Modifier) {
     BoxWithConstraints(
         modifier = modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(10.dp))
             .background(TileColors.bg(value, dark)),
         contentAlignment = Alignment.Center,
     ) {
-        // Size the digits relative to the tile so they fill it,
-        // shrinking only as the number grows longer. Uses the system font.
         val digits = value.toString().length
         val factor = when {
             digits <= 2 -> 0.50f

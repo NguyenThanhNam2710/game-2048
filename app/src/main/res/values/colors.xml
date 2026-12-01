@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="app_background">#FFF0F5</color>
-    <color name="app_surface">#FFE0EC</color>
-    <color name="app_text">#9A4A6C</color>
-    <color name="app_text_emphasis">#7A3553</color>
-    <color name="app_stroke">#55E85D9A</color>
-    <color name="app_price">#E85D9A</color>
-    <color name="app_badge">#FFD76A</color>
-    <color name="app_on_badge">#5A3D00</color>
+    <color name="app_background">#F7F1E3</color>
+    <color name="app_surface">#EFE4CC</color>
+    <color name="app_text">#3A3A4A</color>
+    <color name="app_text_emphasis">#1F1F2E</color>
+    <color name="app_stroke">#55D9453D</color>
+    <color name="app_price">#D9453D</color>
+    <color name="app_badge">#E6B422</color>
+    <color name="app_on_badge">#4A3300</color>
 </resources>

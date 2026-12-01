@@ -18,7 +18,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.gg2048.kawaiipink.games"
+        applicationId = "com.gg2048.yokai.mergemaxx.games"
         minSdk = 24
         targetSdk = 36
         // Tag-driven on CI: the release workflow exports VERSION_CODE / VERSION_NAME

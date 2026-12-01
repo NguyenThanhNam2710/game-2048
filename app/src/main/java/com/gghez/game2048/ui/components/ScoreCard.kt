@@ -11,14 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.gghez.game2048.ui.theme.Bubblegum
-import com.gghez.game2048.ui.theme.Lavender
 
+/** Hanko (seal stamp) style card: vermillion frame when highlighted. */
 @Composable
 fun ScoreCard(
     label: String,
@@ -27,37 +26,35 @@ fun ScoreCard(
     modifier: Modifier = Modifier,
     emoji: String = "",
 ) {
-    val shape = RoundedCornerShape(20.dp)
-    // Highlighted card: bubblegum -> lavender candy gradient. Other: soft surface.
-    val background = if (highlighted) {
-        Brush.horizontalGradient(
-            listOf(Bubblegum.copy(alpha = 0.45f), Lavender.copy(alpha = 0.45f)),
-        )
-    } else {
-        Brush.horizontalGradient(
-            listOf(MaterialTheme.colorScheme.surface, MaterialTheme.colorScheme.surface),
-        )
-    }
+    val shape = RoundedCornerShape(10.dp)
+    val accent = MaterialTheme.colorScheme.primary
+    val ink = MaterialTheme.colorScheme.onBackground
+    val background = if (highlighted) accent.copy(alpha = 0.10f) else MaterialTheme.colorScheme.surface
+    val frame = if (highlighted) accent.copy(alpha = 0.7f) else ink.copy(alpha = 0.25f)
     Column(
         modifier = modifier
             .clip(shape)
             .background(background)
-            .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f), shape)
-            .padding(vertical = 8.dp, horizontal = 16.dp),
+            .border(2.dp, frame, shape)
+            .padding(vertical = 8.dp, horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             if (emoji.isEmpty()) label else "$emoji $label",
-            fontSize = 12.sp,
+            fontSize = 11.sp,
             fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
+            letterSpacing = 1.sp,
+            color = ink.copy(alpha = 0.8f),
             textAlign = TextAlign.Center,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Text(
             value.toString(),
-            fontSize = 22.sp,
+            fontSize = 26.sp,
             fontWeight = FontWeight.ExtraBold,
-            color = MaterialTheme.colorScheme.onBackground,
+            color = if (highlighted) accent else ink,
+            maxLines = 1,
         )
     }
 }

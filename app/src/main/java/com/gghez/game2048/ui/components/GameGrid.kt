@@ -45,12 +45,9 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 
 // --- Visual tuning ----------------------------------------------------------
-/** Corner radius of the board container. */
-private val BOARD_RADIUS = 24.dp
-/** Corner radius of tiles and empty cells. */
-private val CELL_RADIUS = 14.dp
-/** Gap between cells (applied on each side of a cell). */
-private val CELL_GAP = 5.dp
+private val BOARD_RADIUS = 16.dp
+private val CELL_RADIUS = 10.dp
+private val CELL_GAP = 4.dp
 
 // --- Merge cue tuning -------------------------------------------------------
 /** Overshoot peak of the merge scale pop — clearly past the resting 1x. */

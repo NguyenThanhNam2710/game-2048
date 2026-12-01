@@ -34,14 +34,13 @@ import kotlinx.coroutines.delay
 
 private const val TIP_ROTATION_MS = 5_000L
 
-// Cute mascots that rotate together with the tips.
-private val TIP_EMOJIS = listOf("🐰", "🌸", "🧸", "🍓", "🦄", "🎀", "🌈")
+// Kitsune (fox spirit) from Japanese folklore — public domain theme, drawn by the system emoji font.
+private const val MASCOT = "🦊"
 
 /**
- * A small soft card that shows one gameplay tip at a time and rotates to the next
- * one every few seconds, looping. The rotation index is purely local presentation
- * state, so it lives here rather than in GameUiState. Tips come from the localized
- * `game_tips` string array.
+ * The kitsune mascot "speaks" one gameplay tip at a time in a speech bubble and
+ * rotates to the next every few seconds. The rotation index is local presentation
+ * state. Tips come from the localized `game_tips` string array.
  */
 @Composable
 fun TipsCarousel(fastAnimations: Boolean, modifier: Modifier = Modifier) {
@@ -52,36 +51,41 @@ fun TipsCarousel(fastAnimations: Boolean, modifier: Modifier = Modifier) {
     LaunchedEffectRotation(tipCount = tips.size) { index = (index + 1) % tips.size }
 
     val tipLabel = stringResource(R.string.cd_tip)
-    val shape = RoundedCornerShape(20.dp)
+    // Bubble with a squared top-start corner pointing at the mascot.
+    val bubble = RoundedCornerShape(topStart = 4.dp, topEnd = 16.dp, bottomEnd = 16.dp, bottomStart = 16.dp)
     val fadeMs = if (fastAnimations) 150 else 400
-    Crossfade(
-        targetState = index,
-        animationSpec = tween(fadeMs),
-        label = "tip",
+
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f), shape)
-            .heightIn(min = 52.dp),
-    ) { i ->
-        Row(
-            modifier = Modifier.padding(vertical = 6.dp, horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text(
-                TIP_EMOJIS[i % TIP_EMOJIS.size],
-                fontSize = 24.sp,
-                modifier = Modifier.semantics { contentDescription = tipLabel },
-            )
+            .heightIn(min = 60.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            MASCOT,
+            fontSize = 38.sp,
+            modifier = Modifier.semantics { contentDescription = tipLabel },
+        )
+        Crossfade(
+            targetState = index,
+            animationSpec = tween(fadeMs),
+            label = "tip",
+            modifier = Modifier
+                .weight(1f)
+                .clip(bubble)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(2.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.35f), bubble),
+        ) { i ->
             Text(
                 tips[i],
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Medium,
                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.9f),
-                // Reserve a constant two-line height so the card never resizes as tips
-                // rotate and never shifts the layout around it.
+                // Constant two-line height so the bubble never resizes as tips rotate.
                 minLines = 2,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
@@ -90,10 +94,7 @@ fun TipsCarousel(fastAnimations: Boolean, modifier: Modifier = Modifier) {
     }
 }
 
-/**
- * Advances the tip on a fixed interval. Restarts only when the tip count changes;
- * a single tip never rotates.
- */
+/** Advances the tip on a fixed interval; a single tip never rotates. */
 @Composable
 private fun LaunchedEffectRotation(tipCount: Int, advance: () -> Unit) {
     LaunchedEffect(tipCount) {

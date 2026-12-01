@@ -16,8 +16,8 @@ private val LightScheme = lightColorScheme(
     onSurface = BodyTextLight,
     primary = Accent,
     onPrimary = Snow,
-    secondaryContainer = Color(0xFFFFC9DE),
-    onSecondaryContainer = Color(0xFF7A1F4B),
+    secondaryContainer = Color(0xFFFBD5DF),
+    onSecondaryContainer = Color(0xFF6B1F3A),
 )
 
 private val DarkScheme = darkColorScheme(
@@ -27,16 +27,16 @@ private val DarkScheme = darkColorScheme(
     onSurface = BodyTextDark,
     primary = Accent,
     onPrimary = Snow,
-    secondaryContainer = Color(0xFF5A2A42),
-    onSecondaryContainer = Color(0xFFFFD1E2),
+    secondaryContainer = Color(0xFF4A4B82),
+    onSecondaryContainer = Color(0xFFF1EDFF),
 )
 
-// Extra-round corners everywhere for the "squishy" look.
-private val CuteShapes = Shapes(
-    small = RoundedCornerShape(14.dp),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(28.dp),
-    extraLarge = RoundedCornerShape(32.dp),
+// Slightly squared corners: wooden plaques and washi paper, not bubbly.
+private val YokaiShapes = Shapes(
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(20.dp),
 )
 
 @Composable
@@ -44,7 +44,7 @@ fun Game2048Theme(darkTheme: Boolean, content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkScheme else LightScheme,
         typography = AppTypography,
-        shapes = CuteShapes,
+        shapes = YokaiShapes,
         content = content,
     )
 }
