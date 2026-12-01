@@ -16,8 +16,8 @@ private val LightScheme = lightColorScheme(
     onSurface = BodyTextLight,
     primary = Accent,
     onPrimary = Snow,
-    secondaryContainer = Color(0xFFFBD5DF),
-    onSecondaryContainer = Color(0xFF6B1F3A),
+    secondaryContainer = Color(0xFFFFD9DB),
+    onSecondaryContainer = Color(0xFF7A0F1A),
 )
 
 private val DarkScheme = darkColorScheme(
@@ -27,16 +27,16 @@ private val DarkScheme = darkColorScheme(
     onSurface = BodyTextDark,
     primary = Accent,
     onPrimary = Snow,
-    secondaryContainer = Color(0xFF4A4B82),
-    onSecondaryContainer = Color(0xFFF1EDFF),
+    secondaryContainer = Color(0xFF4A1A20),
+    onSecondaryContainer = Color(0xFFFFD9DB),
 )
 
-// Slightly squared corners: wooden plaques and washi paper, not bubbly.
-private val YokaiShapes = Shapes(
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(20.dp),
+// Sportier, tighter corners than the soft/kawaii branches.
+private val GarageShapes = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(18.dp),
+    extraLarge = RoundedCornerShape(24.dp),
 )
 
 @Composable
@@ -44,7 +44,7 @@ fun Game2048Theme(darkTheme: Boolean, content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = if (darkTheme) DarkScheme else LightScheme,
         typography = AppTypography,
-        shapes = YokaiShapes,
+        shapes = GarageShapes,
         content = content,
     )
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Yokai Merge 2048</string>
+    <string name="app_name" translatable="false">Midnight Garage 2048</string>
 
     <!-- Score row -->
     <!-- Intentionally kept as short EN all-caps labels in every locale (stylistic, do not translate). -->
