@@ -15,16 +15,16 @@ val localProps = Properties().apply {
 
 android {
     namespace = "com.gghez.game2048"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.gg2048.playrelaxing.games"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         // Tag-driven on CI: the release workflow exports VERSION_CODE / VERSION_NAME
         // from the pushed git tag (vX.Y.Z). Local builds fall back to 1 / "1.0".
-        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "1.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "20000").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // Google Play Games ids are read from local.properties (never committed).
@@ -122,7 +122,7 @@ dependencies {
     implementation("com.google.android.gms:play-services-games-v2:21.0.0")
 
     // Google Play Billing
-    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    implementation("com.android.billingclient:billing-ktx:8.0.0")
 
     // Unit Tests
     testImplementation("junit:junit:4.13.2")

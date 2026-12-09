@@ -23,5 +23,6 @@ val APP_LANGUAGES: List<AppLanguage> = listOf(
     AppLanguage("ja", "🇯🇵", "日本語"),
     AppLanguage("ko", "🇰🇷", "한국어"),
     AppLanguage("zh", "🇨🇳", "中文"),
+    AppLanguage("vi", "🇻🇳", "Tiếng Việt"),
     AppLanguage("iw", "🇮🇱", "עברית"),
 )

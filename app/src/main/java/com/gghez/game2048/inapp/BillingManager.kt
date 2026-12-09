@@ -8,6 +8,7 @@ class BillingManager(
     private val context: Context,
     private val onPurchased: () -> Unit
 ) {
+
     private val premiumProducts = listOf(
         "premium_basic",
         "premium_standard",
@@ -16,62 +17,166 @@ class BillingManager(
         "premium_lifetime"
     )
 
+    private val billingClient: BillingClient = BillingClient.newBuilder(context)
+        .setListener { billingResult, purchases ->
 
-    private val billingClient = BillingClient.newBuilder(context)
-        .setListener { _, purchases ->
-            purchases?.forEach { purchase ->
-                if (purchase.products.any { it in premiumProducts }) {
-                    savePremium()
-                    onPurchased()
+            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK &&
+                purchases != null
+            ) {
+                purchases.forEach { purchase ->
+
+                    if (purchase.products.any { it in premiumProducts }) {
+
+                        if (!purchase.isAcknowledged) {
+                            val acknowledgePurchaseParams =
+                                AcknowledgePurchaseParams.newBuilder()
+                                    .setPurchaseToken(purchase.purchaseToken)
+                                    .build()
+
+                            billingClient.acknowledgePurchase(
+                                acknowledgePurchaseParams
+                            ) {
+                                savePremium()
+                                onPurchased()
+                            }
+                        } else {
+                            savePremium()
+                            onPurchased()
+                        }
+                    }
                 }
             }
         }
-
-        .enablePendingPurchases()
+        .enablePendingPurchases(
+            PendingPurchasesParams.newBuilder()
+                .enableOneTimeProducts()
+                .build()
+        )
         .build()
 
     fun start() {
-        billingClient.startConnection(object : BillingClientStateListener {
-            override fun onBillingSetupFinished(result: BillingResult) {}
-            override fun onBillingServiceDisconnected() {}
-        })
+        billingClient.startConnection(
+            object : BillingClientStateListener {
+
+                override fun onBillingSetupFinished(
+                    billingResult: BillingResult
+                ) {
+                    if (billingResult.responseCode ==
+                        BillingClient.BillingResponseCode.OK
+                    ) {
+                        restorePurchases()
+                    }
+                }
+
+                override fun onBillingServiceDisconnected() {
+                }
+            }
+        )
     }
 
-    fun buy(activity: Activity, productId: String) {
-        val params = QueryProductDetailsParams.newBuilder()
-            .setProductList(
-                listOf(
-                    QueryProductDetailsParams.Product.newBuilder()
-                        .setProductId(productId)
-                        .setProductType(BillingClient.ProductType.INAPP)
-                        .build()
-                )
-            ).build()
+    fun buy(
+        activity: Activity,
+        productId: String
+    ) {
 
-        billingClient.queryProductDetailsAsync(params) { _, productDetailsList ->
-            if (productDetailsList.isNotEmpty()) {
-                val flowParams = BillingFlowParams.newBuilder()
+        val queryProductDetailsParams =
+            QueryProductDetailsParams.newBuilder()
+                .setProductList(
+                    listOf(
+                        QueryProductDetailsParams.Product.newBuilder()
+                            .setProductId(productId)
+                            .setProductType(
+                                BillingClient.ProductType.INAPP
+                            )
+                            .build()
+                    )
+                )
+                .build()
+
+        billingClient.queryProductDetailsAsync(
+            queryProductDetailsParams
+        ) { billingResult, queryProductDetailsResult ->
+
+            if (billingResult.responseCode !=
+                BillingClient.BillingResponseCode.OK
+            ) {
+                return@queryProductDetailsAsync
+            }
+
+            val productDetailsList =
+                queryProductDetailsResult.productDetailsList
+
+            if (productDetailsList.isEmpty()) {
+                return@queryProductDetailsAsync
+            }
+
+            val productDetails = productDetailsList.first()
+
+            val billingFlowParams =
+                BillingFlowParams.newBuilder()
                     .setProductDetailsParamsList(
                         listOf(
-                            BillingFlowParams.ProductDetailsParams.newBuilder()
-                                .setProductDetails(productDetailsList[0])
+                            BillingFlowParams.ProductDetailsParams
+                                .newBuilder()
+                                .setProductDetails(productDetails)
                                 .build()
                         )
-                    ).build()
+                    )
+                    .build()
 
-                billingClient.launchBillingFlow(activity, flowParams)
+            billingClient.launchBillingFlow(
+                activity,
+                billingFlowParams
+            )
+        }
+    }
+
+    private fun restorePurchases() {
+
+        val params = QueryPurchasesParams.newBuilder()
+            .setProductType(BillingClient.ProductType.INAPP)
+            .build()
+
+        billingClient.queryPurchasesAsync(
+            params
+        ) { billingResult, purchases ->
+
+            if (billingResult.responseCode ==
+                BillingClient.BillingResponseCode.OK
+            ) {
+
+                purchases.forEach { purchase ->
+
+                    if (purchase.products.any {
+                            it in premiumProducts
+                        }
+                    ) {
+                        savePremium()
+                    }
+                }
             }
         }
     }
 
-
     private fun savePremium() {
-        context.getSharedPreferences("app", Context.MODE_PRIVATE)
-            .edit().putBoolean("premium", true).apply()
+        context.getSharedPreferences(
+            "app",
+            Context.MODE_PRIVATE
+        )
+            .edit()
+            .putBoolean("premium", true)
+            .apply()
     }
 
     fun isPremium(): Boolean {
-        return context.getSharedPreferences("app", Context.MODE_PRIVATE)
+        return context.getSharedPreferences(
+            "app",
+            Context.MODE_PRIVATE
+        )
             .getBoolean("premium", false)
+    }
+
+    fun release() {
+        billingClient.endConnection()
     }
 }

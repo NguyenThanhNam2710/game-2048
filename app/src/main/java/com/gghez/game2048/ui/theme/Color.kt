@@ -24,9 +24,11 @@ val SurfaceDark = Base02
 val BodyTextDark = Base0
 val EmphasizedTextDark = Base1
 
-// Board & empty cells
-val BoardLight = Color(0xFFD5E0D4)
-val EmptyCellLight = Color(0xFFE6EEE4)
+// Board & empty cells.
+// Light mode: the board is a clearly darker sage and the empty cells sit between the
+// board and the tiles, so low-value tiles (2, 4, 8) no longer blend into the board.
+val BoardLight = Color(0xFFA9BCAE)
+val EmptyCellLight = Color(0xFFC4D3C7)
 val BoardDark = Color(0xFF243634)
 val EmptyCellDark = Color(0xFF1A2927)
 
@@ -39,9 +41,10 @@ val Snow = Color(0xFFFAFCFA)
 object TileColors {
     // Pastel gradient from sage green -> teal -> blue -> violet -> pink -> warm gold.
     // Pair = (background, text). Dark text on light tiles, white on deep tiles.
+    // 8 and 16 are deliberately different hues (green vs teal) so they read apart.
     private val accents = mapOf(
-        8 to (Color(0xFFB7D9C9) to Color(0xFF2D4A3E)),
-        16 to (Color(0xFF8EC8C0) to Color(0xFF1F3F3C)),
+        8 to (Color(0xFF8FD1A1) to Color(0xFF0F3A22)),
+        16 to (Color(0xFF78BFB6) to Color(0xFF12403A)),
         32 to (Color(0xFF6FB1C4) to Color(0xFF0E2F3A)),
         64 to (Color(0xFF7F9FD6) to Color(0xFF0E2250)),
         128 to (Color(0xFF8575CF) to Color.White),
@@ -53,15 +56,19 @@ object TileColors {
     // Gold emphasis for anything beyond 2048.
     private val fallback = Color(0xFFF0C75E) to Color(0xFF3A2C08)
 
+    // 2 / 4 / 8 are the hardest to tell apart, so they get distinct hue AND lightness:
+    //   2 = near-white (light) / teal-grey (dark)
+    //   4 = pale lime  (light) / olive      (dark)
+    //   8 = mint green (both)
     fun bg(value: Int, dark: Boolean): Color = when (value) {
-        2 -> if (dark) Color(0xFF2C4240) else Color(0xFFE6EEE4)
-        4 -> if (dark) Color(0xFF35524F) else Color(0xFFD2E3D3)
+        2 -> if (dark) Color(0xFF3F5C59) else Color(0xFFF8FBF6)
+        4 -> if (dark) Color(0xFF7C8F66) else Color(0xFFDDE8A9)
         else -> (accents[value] ?: fallback).first
     }
 
     fun fg(value: Int, dark: Boolean): Color = when (value) {
-        2 -> if (dark) Color(0xFFB5CCC6) else Color(0xFF5A6B5F)
-        4 -> if (dark) Color(0xFFC9DCD7) else Color(0xFF47594D)
+        2 -> if (dark) Color(0xFFDCEBE7) else Color(0xFF4A5A50)
+        4 -> if (dark) Color(0xFF14200A) else Color(0xFF3C4719)
         else -> (accents[value] ?: fallback).second
     }
 }

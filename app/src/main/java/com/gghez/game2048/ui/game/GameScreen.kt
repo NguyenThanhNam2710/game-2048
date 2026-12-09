@@ -87,9 +87,6 @@ fun GameScreen(
             IconButton(onClick = onOpenHistory) {
                 Icon(Icons.Default.History, stringResource(R.string.history_title))
             }
-            IconButton(onClick = onOpenLeaderboard) {
-                Icon(Icons.Default.EmojiEvents, stringResource(R.string.cd_leaderboard))
-            }
             IconButton(onClick = onOpenSettings) {
                 Icon(Icons.Default.Settings, stringResource(R.string.cd_settings))
             }

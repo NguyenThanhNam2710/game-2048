@@ -1,0 +1,65 @@
+<resources>
+
+    <!-- Score row -->
+    <string name="score">ĐIỂM</string>
+    <string name="best_score">ĐIỂM CAO NHẤT</string>
+    <string name="moves_suffix">BƯỚC</string>
+
+    <!-- Header content descriptions -->
+    <string name="cd_leaderboard">Bảng xếp hạng</string>
+    <string name="cd_restart">Ván mới</string>
+    <string name="cd_settings">Cài đặt</string>
+
+    <!-- New game dialog -->
+    <string name="new_game_title">Ván mới</string>
+    <string name="new_game_body">Bạn có chắc muốn bắt đầu ván mới không? Ván hiện tại sẽ bị mất vĩnh viễn.</string>
+    <string name="start">BẮT ĐẦU</string>
+    <string name="cancel">HỦY</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Cài đặt</string>
+    <string name="theme_light">Giao diện sáng</string>
+    <string name="theme_dark">Giao diện tối</string>
+    <string name="fast_anim_title">Tăng tốc hiệu ứng</string>
+    <string name="fast_anim_desc">Gộp ô liên tiếp nhanh hơn.</string>
+    <string name="vibration_title">Bật rung</string>
+    <string name="vibration_desc">Rung nhẹ sau mỗi lần di chuyển.</string>
+    <string name="sound_title">Bật âm thanh</string>
+    <string name="sound_desc">Phát âm thanh nhỏ sau mỗi lần di chuyển.</string>
+
+    <!-- Game state -->
+    <string name="undo">Hoàn tác</string>
+    <string name="you_win">Bạn đã thắng!</string>
+    <string name="continue_playing">Tiếp tục</string>
+    <string name="game_over">Hết ván</string>
+    <string name="leaderboard_unavailable">Bảng xếp hạng không khả dụng</string>
+
+    <!-- Language selector -->
+    <string name="language_title">Ngôn ngữ</string>
+    <string name="language_system">Mặc định của hệ thống</string>
+
+    <!-- Gameplay tips (rotating carousel) -->
+    <string name="cd_tip">Mẹo</string>
+    <string-array name="game_tips">
+        <item>Giữ ô lớn nhất ở một góc và đừng bao giờ di chuyển nó.</item>
+        <item>Tạo hình con rắn: để các ô giảm dần theo hình zigzag trên bàn cờ.</item>
+        <item>Chỉ dùng hai hoặc ba hướng vuốt, hướng thứ tư chỉ dùng khi khẩn cấp.</item>
+        <item>Hãy tính trước vài nước đi tiếp theo rồi mới vuốt, đừng nghĩ sau.</item>
+        <item>Thường xuyên gộp các ô nhỏ để chúng không làm rối bàn cờ.</item>
+        <item>Giữ hàng dưới cùng luôn đầy để các ô không bị trượt khỏi vị trí.</item>
+        <item>Hãy bình tĩnh khi bàn cờ đầy: một lần gộp tốt có thể mở ra tất cả.</item>
+    </string-array>
+
+    <!-- Premium selector -->
+    <string name="premium_title">Truy cập Premium</string>
+    <string name="premium_desc">Chọn mức giá bạn muốn để mở khóa tất cả đề xuất premium.</string>
+    <string name="premium_slogan">Mua một lần – dùng mãi mãi. Không quảng cáo.</string>
+    <string name="premium_most_selected">ĐƯỢC CHỌN NHIỀU NHẤT</string>
+    <string name="plan_basic">Cơ bản</string>
+    <string name="plan_standard">Tiêu chuẩn</string>
+    <string name="plan_plus">Plus</string>
+    <string name="plan_pro">Pro</string>
+    <string name="plan_lifetime">Trọn đời</string>
+    <string name="history_title">Lịch sử</string>
+    <string name="history_empty">Bạn chưa chơi ván nào.</string>
+</resources>
