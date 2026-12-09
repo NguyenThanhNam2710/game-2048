@@ -22,7 +22,7 @@ class SettingsRepository(private val context: Context) {
 
     val settings: Flow<GameSettings> = context.settingsDataStore.data.map { p ->
         GameSettings(
-            theme = p[Keys.THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.LIGHT,
+            theme = p[Keys.THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: ThemeMode.DARK,
             fastAnimations = p[Keys.FAST] ?: false,
             vibration = p[Keys.VIBRATION] ?: false,
             sound = p[Keys.SOUND] ?: true,

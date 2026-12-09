@@ -1,3 +1,9 @@
 <resources>
-    <style name="Theme.Game2048" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Dark by default ("Midnight Garage"): the window background matches the
+         default dark theme so there is no white flash before Compose draws. -->
+    <style name="Theme.Game2048" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/app_background_dark</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
 </resources>

@@ -83,6 +83,7 @@ graph is tiny and explicit on purpose.
 
 ## Theming
 
-Two Material 3 schemes (light/dark) over a taupe/cream palette extracted from the
-design, plus a per-value tile color ramp. The active theme follows the in-app
+Two Material 3 schemes (light/dark) over the "Midnight Garage" palette (asphalt, carbon,
+chrome, racing red, neon amber), plus a per-value tile color ramp. The active theme follows the in-app
 setting rather than the system, to match the explicit selector in the mockups.
+Dark is the default theme.
