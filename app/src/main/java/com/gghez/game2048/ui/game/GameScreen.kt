@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -79,7 +80,7 @@ fun GameScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
     ) {
         // Header: compact, only the two secondary actions live here.
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -96,11 +97,11 @@ fun GameScreen(
         Spacer(Modifier.weight(1f))
 
         // Score row
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             ScoreCard(stringResource(R.string.score), ui.state.score, highlighted = true, modifier = Modifier.weight(1f))
             ScoreCard(stringResource(R.string.best_score), ui.bestScore, highlighted = false, modifier = Modifier.weight(1f))
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(12.dp))
 
         // Time and move count as two small chips, centered above the board.
         Row(
@@ -112,7 +113,7 @@ fun GameScreen(
             Spacer(Modifier.width(8.dp))
             StatChip("${ui.state.moves} ${stringResource(R.string.moves_suffix)}")
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(16.dp))
 
         // Board — ALWAYS full width (square), never shrinks.
         Box(Modifier.fillMaxWidth()) {
@@ -126,19 +127,19 @@ fun GameScreen(
             when (ui.state.status) {
                 GameStatus.WON -> Overlay(stringResource(R.string.you_win)) {
                     TextButton(onClick = onContinue) { Text(stringResource(R.string.continue_playing)) }
-                    TextButton(onClick = onConfirmNewGame) { Text(stringResource(R.string.start)) }
+                    Button(onClick = onConfirmNewGame) { Text(stringResource(R.string.start)) }
                 }
                 GameStatus.LOST -> Overlay(stringResource(R.string.game_over)) {
-                    TextButton(onClick = onConfirmNewGame) { Text(stringResource(R.string.start)) }
+                    Button(onClick = onConfirmNewGame) { Text(stringResource(R.string.start)) }
                 }
                 GameStatus.PLAYING -> {}
             }
         }
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(16.dp))
 
         // Rotating tips card (fixed two-line height — never reflows the layout).
         TipsCarousel(fastAnimations = ui.settings.fastAnimations)
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(16.dp))
 
         // Action bar at the bottom for easy thumb reach.
         // Undo is always rendered (disabled when nothing to undo) so the bar keeps a constant height.
@@ -181,7 +182,7 @@ private fun BoxScope.Overlay(title: String, actions: @Composable () -> Unit) {
         Modifier
             .matchParentSize()
             .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.88f))
+            .background(MaterialTheme.colorScheme.background.copy(alpha = 0.95f))
             // Swallow every pointer event so taps and drags never reach the board
             // behind the overlay. The action buttons sit above this Box and keep
             // their own clicks; this only blocks the translucent backdrop area.
@@ -196,9 +197,15 @@ private fun BoxScope.Overlay(title: String, actions: @Composable () -> Unit) {
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(title, style = MaterialTheme.typography.titleLarge)
+            // Large, heavy title so the end-of-game state is unmistakable.
+            Text(
+                title,
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.primary,
+            )
             actions()
         }
     }

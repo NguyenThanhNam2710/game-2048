@@ -57,18 +57,18 @@ object TileColors {
     private val fallback = Color(0xFFF0C75E) to Color(0xFF3A2C08)
 
     // 2 / 4 / 8 are the hardest to tell apart, so they get distinct hue AND lightness:
-    //   2 = near-white (light) / teal-grey (dark)
-    //   4 = pale lime  (light) / olive      (dark)
-    //   8 = mint green (both)
+    //   2 = white       (light) / teal-grey  (dark)
+    //   4 = warm sand   (light) / soft amber (dark), never close to the sage board
+    //   8 = mint green  (both)
     fun bg(value: Int, dark: Boolean): Color = when (value) {
-        2 -> if (dark) Color(0xFF3F5C59) else Color(0xFFF8FBF6)
-        4 -> if (dark) Color(0xFF7C8F66) else Color(0xFFDDE8A9)
+        2 -> if (dark) Color(0xFF4F7470) else Color(0xFFFFFFFF)
+        4 -> if (dark) Color(0xFFC49A5C) else Color(0xFFF6DFA0)
         else -> (accents[value] ?: fallback).first
     }
 
     fun fg(value: Int, dark: Boolean): Color = when (value) {
         2 -> if (dark) Color(0xFFDCEBE7) else Color(0xFF4A5A50)
-        4 -> if (dark) Color(0xFF14200A) else Color(0xFF3C4719)
+        4 -> if (dark) Color(0xFF2A1B07) else Color(0xFF4A3A0E)
         else -> (accents[value] ?: fallback).second
     }
 }

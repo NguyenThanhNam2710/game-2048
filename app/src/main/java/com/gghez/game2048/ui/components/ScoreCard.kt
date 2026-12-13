@@ -28,7 +28,7 @@ fun ScoreCard(label: String, value: Int, highlighted: Boolean, modifier: Modifie
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(container)
-            .padding(vertical = 8.dp, horizontal = 16.dp),
+            .padding(vertical = 10.dp, horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(

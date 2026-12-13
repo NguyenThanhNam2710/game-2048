@@ -56,10 +56,10 @@ fun TipsCarousel(fastAnimations: Boolean, modifier: Modifier = Modifier) {
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.surface)
-            .heightIn(min = 48.dp),
+            .heightIn(min = 52.dp),
     ) { i ->
         Row(
-            modifier = Modifier.padding(vertical = 6.dp, horizontal = 14.dp),
+            modifier = Modifier.padding(vertical = 8.dp, horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {

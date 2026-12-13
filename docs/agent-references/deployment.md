@@ -28,7 +28,7 @@
   and immutable once published. Do not rename it.
 - Version: `versionCode` / `versionName` in `app/build.gradle.kts`. On CI they are
   derived from the pushed git tag (`vX.Y.Z` → name `X.Y.Z`, code `X*10000+Y*100+Z`)
-  via the `VERSION_NAME` / `VERSION_CODE` env vars; local builds fall back to `1`/`1.0`.
+  via the `VERSION_NAME` / `VERSION_CODE` env vars; local builds fall back to the defaults in `build.gradle.kts`.
 
 ## Wired in the repo (done)
 
