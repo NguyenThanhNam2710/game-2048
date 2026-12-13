@@ -87,10 +87,10 @@ fun GameScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(horizontal = 20.dp, vertical = 16.dp),
         ) {
             AppTitle()
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(12.dp))
 
             InstrumentCluster(
                 score = ui.state.score,
@@ -122,7 +122,7 @@ fun GameScreen(
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(16.dp))
             TipsCarousel(fastAnimations = ui.settings.fastAnimations)
 
             Spacer(Modifier.weight(1f))
@@ -152,7 +152,7 @@ private fun InstrumentCluster(score: Int, best: Int, elapsedSeconds: Long, moves
             .clip(shape)
             .background(Brush.verticalGradient(listOf(Steel, Carbon)))
             .border(2.dp, Silver.copy(alpha = 0.35f), shape)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = 18.dp, vertical = 12.dp),
     ) {
         Row(verticalAlignment = Alignment.Bottom) {
             Column(Modifier.weight(1f)) {
@@ -190,7 +190,7 @@ private fun InstrumentCluster(score: Int, best: Int, elapsedSeconds: Long, moves
                 )
             }
         }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(10.dp))
         // RPM bar: cool -> amber -> red as the best tile approaches 2048.
         Box(
             Modifier
@@ -206,7 +206,7 @@ private fun InstrumentCluster(score: Int, best: Int, elapsedSeconds: Long, moves
                     .background(Brush.horizontalGradient(listOf(Ice, NeonAmber, RacingRed))),
             )
         }
-        Spacer(Modifier.height(6.dp))
+        Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "⏱ ${formatTime(elapsedSeconds)}   🛞 $moves ${stringResource(R.string.moves_suffix)}",
@@ -247,7 +247,7 @@ private fun BottomDock(
             .clip(shape)
             .background(MaterialTheme.colorScheme.surface)
             .border(2.dp, RacingRed.copy(alpha = 0.45f), shape)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

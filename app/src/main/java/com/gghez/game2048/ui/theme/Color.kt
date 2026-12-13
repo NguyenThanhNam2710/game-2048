@@ -13,17 +13,18 @@ val NeonAmber = Color(0xFFFFB020)
 val Ice = Color(0xFF3DD6F5)
 val Pearl = Color(0xFFF4F5F7)
 
-val AppBackgroundLight = Pearl
-val SurfaceLight = Color(0xFFFFFFFF)
-val BodyTextLight = Color(0xFF3A414D)
+// Light theme: cool "twilight" slate-blue instead of near-white, so it still feels like Midnight Garage.
+val AppBackgroundLight = Color(0xFFDCE3EE)
+val SurfaceLight = Color(0xFFF3F6FB)
+val BodyTextLight = Color(0xFF263041)
 
 val AppBackgroundDark = Asphalt
 val SurfaceDark = Carbon
 val BodyTextDark = Color(0xFFB8C0CC)
 
 // Board & empty cells
-val BoardLight = Color(0xFFC9CED8)
-val EmptyCellLight = Color(0xFFDFE3EA)
+val BoardLight = Color(0xFF9FAABD)
+val EmptyCellLight = Color(0xFFBBC5D5)
 val BoardDark = Color(0xFF23272F)
 val EmptyCellDark = Color(0xFF14171C)
 
@@ -47,8 +48,8 @@ object TileColors {
     private val fallback = Color(0xFFFFC83D) to Color(0xFF3A2A00)
 
     fun bg(value: Int, dark: Boolean): Color = when (value) {
-        2 -> if (dark) Color(0xFF3A4150) else Color(0xFFEDEFF3)
-        4 -> if (dark) Color(0xFF4A5264) else Color(0xFFD5DAE3)
+        2 -> if (dark) Color(0xFF3A4150) else Color(0xFFF1F4F9)
+        4 -> if (dark) Color(0xFF4A5264) else Color(0xFFDCE2EC)
         else -> (accents[value] ?: fallback).first
     }
 
