@@ -22,9 +22,9 @@ android {
         minSdk = 24
         targetSdk = 36
         // Tag-driven on CI: the release workflow exports VERSION_CODE / VERSION_NAME
-        // from the pushed git tag (vX.Y.Z). Local builds fall back to 3 / "3.0".
-        versionCode = (System.getenv("VERSION_CODE") ?: "3").toInt()
-        versionName = System.getenv("VERSION_NAME") ?: "3.0"
+        // from the pushed git tag (vX.Y.Z). Local builds fall back to 4 / "4.0".
+        versionCode = (System.getenv("VERSION_CODE") ?: "4").toInt()
+        versionName = System.getenv("VERSION_NAME") ?: "4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         // Google Play Games ids are read from local.properties (never committed).
