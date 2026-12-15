@@ -80,7 +80,7 @@ fun GameScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(horizontal = 20.dp, vertical = 20.dp),
     ) {
         // Header: compact, only the two secondary actions live here.
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -97,11 +97,11 @@ fun GameScreen(
         Spacer(Modifier.weight(1f))
 
         // Score row
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             ScoreCard(stringResource(R.string.score), ui.state.score, highlighted = true, modifier = Modifier.weight(1f))
             ScoreCard(stringResource(R.string.best_score), ui.bestScore, highlighted = false, modifier = Modifier.weight(1f))
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(14.dp))
 
         // Time and move count as two small chips, centered above the board.
         Row(
@@ -113,7 +113,7 @@ fun GameScreen(
             Spacer(Modifier.width(8.dp))
             StatChip("${ui.state.moves} ${stringResource(R.string.moves_suffix)}")
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
 
         // Board — ALWAYS full width (square), never shrinks.
         Box(Modifier.fillMaxWidth()) {
@@ -135,11 +135,11 @@ fun GameScreen(
                 GameStatus.PLAYING -> {}
             }
         }
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
 
         // Rotating tips card (fixed two-line height — never reflows the layout).
         TipsCarousel(fastAnimations = ui.settings.fastAnimations)
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(20.dp))
 
         // Action bar at the bottom for easy thumb reach.
         // Undo is always rendered (disabled when nothing to undo) so the bar keeps a constant height.
@@ -235,7 +235,7 @@ private fun StatChip(text: String) {
         modifier = Modifier
             .clip(RoundedCornerShape(12.dp))
             .background(MaterialTheme.colorScheme.surface)
-            .padding(horizontal = 12.dp, vertical = 4.dp),
+            .padding(horizontal = 14.dp, vertical = 6.dp),
     )
 }
 
